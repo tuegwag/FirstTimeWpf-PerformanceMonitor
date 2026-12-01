@@ -1,10 +1,13 @@
 {
   "version": 2,
-  "dgSpecHash": "208tP0+kOgk=",
+  "dgSpecHash": "cg1i0gSR6To=",
   "success": true,
   "projectFilePath": "C:\\code\\DesktopApps\\MyFirstWpfApp\\MyFirstWpfApp.csproj",
   "expectedPackageFiles": [
-    "C:\\Users\\thoms\\.nuget\\packages\\system.diagnostics.performancecounter\\11.0.0\\system.diagnostics.performancecounter.11.0.0.nupkg.sha512"
+    "C:\\Users\\thoms\\.nuget\\packages\\system.codedom\\11.0.0\\system.codedom.11.0.0.nupkg.sha512",
+    "C:\\Users\\thoms\\.nuget\\packages\\system.diagnostics.performancecounter\\11.0.0\\system.diagnostics.performancecounter.11.0.0.nupkg.sha512",
+    "C:\\Users\\thoms\\.nuget\\packages\\system.management\\11.0.0\\system.management.11.0.0.nupkg.sha512",
+    "C:\\Users\\thoms\\.nuget\\packages\\system.memory\\4.6.3\\system.memory.4.6.3.nupkg.sha512"
   ],
   "logs": []
 }

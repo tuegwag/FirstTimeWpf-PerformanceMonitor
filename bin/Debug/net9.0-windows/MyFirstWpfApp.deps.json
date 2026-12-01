@@ -7,10 +7,45 @@
   "targets": {
     ".NETCoreApp,Version=v9.0": {
       "MyFirstWpfApp/1.0.0": {
+        "dependencies": {
+          "System.Diagnostics.PerformanceCounter": "11.0.0",
+          "System.Management": "11.0.0"
+        },
         "runtime": {
           "MyFirstWpfApp.dll": {}
         }
-      }
+      },
+      "System.CodeDom/11.0.0": {
+        "dependencies": {
+          "System.Memory": "4.6.3"
+        },
+        "runtime": {
+          "lib/netstandard2.0/System.CodeDom.dll": {
+            "assemblyVersion": "11.0.0.0",
+            "fileVersion": "11.0.26.53018"
+          }
+        }
+      },
+      "System.Diagnostics.PerformanceCounter/11.0.0": {
+        "runtime": {
+          "lib/netstandard2.0/System.Diagnostics.PerformanceCounter.dll": {
+            "assemblyVersion": "11.0.0.0",
+            "fileVersion": "11.0.26.53018"
+          }
+        }
+      },
+      "System.Management/11.0.0": {
+        "dependencies": {
+          "System.CodeDom": "11.0.0"
+        },
+        "runtime": {
+          "lib/netstandard2.0/System.Management.dll": {
+            "assemblyVersion": "4.0.0.0",
+            "fileVersion": "11.0.26.53018"
+          }
+        }
+      },
+      "System.Memory/4.6.3": {}
     }
   },
   "libraries": {
@@ -18,6 +53,34 @@
       "type": "project",
       "serviceable": false,
       "sha512": ""
+    },
+    "System.CodeDom/11.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-jhvI5UbF+HuOQ5k8lyNQN+pM6fn7OSWmVK99qK+EvepjY6Ec+lg3039rvgpvXw+cT135xtzfoPpLbqppois5XA==",
+      "path": "system.codedom/11.0.0",
+      "hashPath": "system.codedom.11.0.0.nupkg.sha512"
+    },
+    "System.Diagnostics.PerformanceCounter/11.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-QyWQ02Soy64/Eom5szs8IGREfzI9THWuRfPaHdqj0rcHQCTaDJSwM8dQCl7q95loehX0E17CC8clYCTwtw0mhA==",
+      "path": "system.diagnostics.performancecounter/11.0.0",
+      "hashPath": "system.diagnostics.performancecounter.11.0.0.nupkg.sha512"
+    },
+    "System.Management/11.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-8x+8Jt/ASauIThRh7yT+kwiR7xmWbPMtTJ3p36EalBuOQZsq6NCqVejO3tlXaYQGb337zOATzrBqAzLgLa86Cg==",
+      "path": "system.management/11.0.0",
+      "hashPath": "system.management.11.0.0.nupkg.sha512"
+    },
+    "System.Memory/4.6.3": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-qdcDOgnFZY40+Q9876JUHnlHu7bosOHX8XISRoH94fwk6hgaeQGSgfZd8srWRZNt5bV9ZW2TljcegDNxsf+96A==",
+      "path": "system.memory/4.6.3",
+      "hashPath": "system.memory.4.6.3.nupkg.sha512"
     }
   }
 }

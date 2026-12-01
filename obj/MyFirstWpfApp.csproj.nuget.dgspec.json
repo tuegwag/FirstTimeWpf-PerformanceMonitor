@@ -53,6 +53,10 @@
             "System.Diagnostics.PerformanceCounter": {
               "target": "Package",
               "version": "[11.0.0, )"
+            },
+            "System.Management": {
+              "target": "Package",
+              "version": "[11.0.0, )"
             }
           },
           "imports": [

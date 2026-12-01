@@ -1,17 +1,30 @@
-﻿using System.Windows;
+﻿using System;
+using System.Windows;
+using System.Windows.Threading;
 
 namespace MyFirstWpfApp;
 
 public partial class MainWindow : Window
 {
+    private Diagnostics diagnostics = new Diagnostics();
+    private DispatcherTimer timer = new DispatcherTimer();
+
     public MainWindow()
     {
         InitializeComponent();
+
+        timer.Interval = TimeSpan.FromSeconds(1);
+        timer.Tick += Timer_Tick;
+        timer.Start();
     }
 
-    private void Button_Click(object sender, RoutedEventArgs e)
+    private void Timer_Tick(object? sender, EventArgs e)
     {
-        MessageBox.Show("Hello World!");
+        float cpu = diagnostics.GetCpuUsage();
+        float ram = diagnostics.GetAvailableRam();
+        float ramUsage = diagnostics.GetRamUsagePercent();
+
+        CpuText.Text = $"CPU Usage: {cpu:F1}%";
+        RamText.Text = $"Available RAM: {ram:F0} MB ({ramUsage:F0}% used)";
     }
 }
-
