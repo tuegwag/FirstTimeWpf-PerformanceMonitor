@@ -23,8 +23,11 @@ public partial class MainWindow : Window
         float cpu = diagnostics.GetCpuUsage();
         float ram = diagnostics.GetAvailableRam();
         float ramUsage = diagnostics.GetRamUsagePercent();
+        var network = diagnostics.GetNetworkSpeed();
 
         CpuText.Text = $"CPU Usage: {cpu:F1}%";
         RamText.Text = $"Available RAM: {ram:F0} MB ({ramUsage:F0}% used)";
+        DownloadText.Text = $"Download: {network.download:F2} Mbps";
+        UploadText.Text = $"Upload: {network.upload:F2} Mbps";
     }
 }

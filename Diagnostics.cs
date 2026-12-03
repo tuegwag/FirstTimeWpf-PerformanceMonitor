@@ -1,6 +1,7 @@
 ﻿
 using System;
 using System.Runtime.InteropServices;
+using System.Net.NetworkInformation;
 
 namespace MyFirstWpfApp;
 
@@ -20,7 +21,7 @@ public class Diagnostics
             return ((ulong)High << 32) | Low;
         }
     }
-
+//fetch data
     [DllImport("kernel32.dll")]
     private static extern bool GetSystemTimes(
         out FILETIME idle,
@@ -47,7 +48,7 @@ public class Diagnostics
     private static extern bool GlobalMemoryStatusEx(
         ref MEMORYSTATUSEX lpBuffer
     );
-
+//calculate cpu data
     public float GetCpuUsage()
     {
         if (!GetSystemTimes(out FILETIME idle, out FILETIME kernel, out FILETIME user))
@@ -74,7 +75,7 @@ public class Diagnostics
 
         return (float)(100.0 * (1.0 - (double)idleDelta / totalDelta));
     }
-
+//calculate gpu data
     public float GetAvailableRam()
     {
         MEMORYSTATUSEX memory = new MEMORYSTATUSEX();
@@ -85,7 +86,7 @@ public class Diagnostics
 
         return memory.ullAvailPhys / (1024f * 1024f);
     }
-
+//calculate ram percentage
     public float GetRamUsagePercent()
     {
         MEMORYSTATUSEX memory = new MEMORYSTATUSEX();
@@ -95,5 +96,41 @@ public class Diagnostics
             return 0;
 
         return memory.dwMemoryLoad;
+    }
+
+    //fetch and calculate network stats
+    private long _previousRecieved;
+    private long _previousSent;
+    private DateTime _previousNetworkTime = DateTime.Now;
+
+    public (double download, double upload) GetNetworkSpeed()
+    {
+        long recieved = 0;
+        long sent = 0;
+
+        foreach (var adapter in NetworkInterface.GetAllNetworkInterfaces())
+        {
+            if (adapter.OperationalStatus != OperationalStatus.Up || adapter.NetworkInterfaceType == NetworkInterfaceType.Loopback)
+                continue;
+
+            var stats = adapter.GetIPv4Statistics();
+
+            recieved += stats.BytesReceived;
+            sent += stats.BytesSent;
+        }
+
+        var now = DateTime.Now;
+        double seconds = (now - _previousNetworkTime).TotalSeconds;
+
+        if (seconds <= 0) return (0, 0);
+
+        double download = (recieved - _previousRecieved) * 8.0 / seconds / 1_000_000;
+        double upload = (sent - _previousSent) * 8.0 / seconds / 1_000_000;
+
+        _previousRecieved = recieved;
+        _previousSent = sent;
+        _previousNetworkTime = now;
+
+        return (download, upload);
     }
 }
