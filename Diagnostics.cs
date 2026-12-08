@@ -1,5 +1,6 @@
 ﻿
 using System;
+using System.Management;
 using System.Runtime.InteropServices;
 using System.Net.NetworkInformation;
 
@@ -21,6 +22,7 @@ public class Diagnostics
             return ((ulong)High << 32) | Low;
         }
     }
+
 //fetch data
     [DllImport("kernel32.dll")]
     private static extern bool GetSystemTimes(
@@ -48,6 +50,7 @@ public class Diagnostics
     private static extern bool GlobalMemoryStatusEx(
         ref MEMORYSTATUSEX lpBuffer
     );
+
 //calculate cpu data
     public float GetCpuUsage()
     {
@@ -75,7 +78,8 @@ public class Diagnostics
 
         return (float)(100.0 * (1.0 - (double)idleDelta / totalDelta));
     }
-//calculate gpu data
+
+//calculate ram data
     public float GetAvailableRam()
     {
         MEMORYSTATUSEX memory = new MEMORYSTATUSEX();
@@ -86,6 +90,7 @@ public class Diagnostics
 
         return memory.ullAvailPhys / (1024f * 1024f);
     }
+
 //calculate ram percentage
     public float GetRamUsagePercent()
     {
@@ -110,7 +115,8 @@ public class Diagnostics
 
         foreach (var adapter in NetworkInterface.GetAllNetworkInterfaces())
         {
-            if (adapter.OperationalStatus != OperationalStatus.Up || adapter.NetworkInterfaceType == NetworkInterfaceType.Loopback)
+            if (adapter.OperationalStatus != OperationalStatus.Up ||
+                adapter.NetworkInterfaceType == NetworkInterfaceType.Loopback)
                 continue;
 
             var stats = adapter.GetIPv4Statistics();
@@ -124,8 +130,8 @@ public class Diagnostics
 
         if (seconds <= 0) return (0, 0);
 
-        double download = (recieved - _previousRecieved) * 8.0 / seconds / 1_000_000;
-        double upload = (sent - _previousSent) * 8.0 / seconds / 1_000_000;
+        double download = (recieved - _previousRecieved) / seconds / 1024.0;
+        double upload = (sent - _previousSent) / seconds / 1024.0;
 
         _previousRecieved = recieved;
         _previousSent = sent;
@@ -133,4 +139,31 @@ public class Diagnostics
 
         return (download, upload);
     }
+
+//fetching disk stats
+    public (double read, double write, double activity, double response)
+        GetDiskStats()
+    {
+        using var searcher = new ManagementObjectSearcher(
+            @"SELECT DiskReadBytesPersec,
+                 DiskWriteBytesPersec,
+                 PercentDiskTime,
+                 AvgDisksecPerTransfer
+          FROM Win32_PerfFormattedData_PerfDisk_PhysicalDisk
+          WHERE Name = '_Total'");
+
+//calculating disk stats        
+        foreach (var item in searcher.Get())
+        {
+            double read = Convert.ToDouble(item["DiskReadBytesPersec"]) / 1024.0;
+            double write = Convert.ToDouble(item["DiskWriteBytesPersec"]) / 1024.0;
+            double activity = Convert.ToDouble(item["PercentDiskTime"]);
+            double response = Convert.ToDouble(item["AvgDisksecPerTransfer"]) * 1000;
+
+            return (read, write, activity, response);
+        }
+
+        return (0, 0, 0, 0);
+    }
 }
+

@@ -27,7 +27,14 @@ public partial class MainWindow : Window
 
         CpuText.Text = $"CPU Usage: {cpu:F1}%";
         RamText.Text = $"Available RAM: {ram:F0} MB ({ramUsage:F0}% used)";
-        DownloadText.Text = $"Download: {network.download:F2} Mbps";
-        UploadText.Text = $"Upload: {network.upload:F2} Mbps";
+        DownloadText.Text = $"Download: {network.download:F1} KB/s";
+        UploadText.Text = $"Upload: {network.upload:F1} KB/s";
+
+        var disk = diagnostics.GetDiskStats();
+
+        DiskReadText.Text = $"Disk Read: {disk.read:F1} KB/s";
+        DiskWriteText.Text = $"Disk Write: {disk.write:F1} KB/s";
+        DiskActivityText.Text = $"Disk Activity: {disk.activity:F2} %";
+        DiskResponseText.Text = $"Response Time: {disk.response:F2} ms";
     }
 }

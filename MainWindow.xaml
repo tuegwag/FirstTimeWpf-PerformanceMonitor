@@ -1,7 +1,7 @@
 ﻿<Window x:Class="MyFirstWpfApp.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="My First App"
+        Title="Performance Monitor"
         Height="450"
         Width="800"
         WindowStartupLocation="CenterScreen">
@@ -25,7 +25,21 @@
             <TextBlock x:Name="UploadText"
                        FontSize="24"
                        Margin="10"/>
-            
+            <TextBlock x:Name="DiskReadText"
+                       FontSize="20"
+                       Margin="10"/>
+
+            <TextBlock x:Name="DiskWriteText"
+                       FontSize="20"
+                       Margin="10"/>
+
+            <TextBlock x:Name="DiskActivityText"
+                       FontSize="20"
+                       Margin="10"/>
+
+            <TextBlock x:Name="DiskResponseText"
+                       FontSize="20"
+                       Margin="10"/>
             
         </StackPanel>
     </Grid>

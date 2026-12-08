@@ -1,13 +1,15 @@
 {
   "version": 2,
-  "dgSpecHash": "cg1i0gSR6To=",
+  "dgSpecHash": "zoBx/U/oKbI=",
   "success": true,
   "projectFilePath": "C:\\code\\DesktopApps\\MyFirstWpfApp\\MyFirstWpfApp.csproj",
   "expectedPackageFiles": [
-    "C:\\Users\\thoms\\.nuget\\packages\\system.codedom\\11.0.0\\system.codedom.11.0.0.nupkg.sha512",
-    "C:\\Users\\thoms\\.nuget\\packages\\system.diagnostics.performancecounter\\11.0.0\\system.diagnostics.performancecounter.11.0.0.nupkg.sha512",
-    "C:\\Users\\thoms\\.nuget\\packages\\system.management\\11.0.0\\system.management.11.0.0.nupkg.sha512",
-    "C:\\Users\\thoms\\.nuget\\packages\\system.memory\\4.6.3\\system.memory.4.6.3.nupkg.sha512"
+    "C:\\Users\\thoms\\.nuget\\packages\\system.codedom\\9.0.0\\system.codedom.9.0.0.nupkg.sha512",
+    "C:\\Users\\thoms\\.nuget\\packages\\system.configuration.configurationmanager\\9.0.0\\system.configuration.configurationmanager.9.0.0.nupkg.sha512",
+    "C:\\Users\\thoms\\.nuget\\packages\\system.diagnostics.eventlog\\9.0.0\\system.diagnostics.eventlog.9.0.0.nupkg.sha512",
+    "C:\\Users\\thoms\\.nuget\\packages\\system.diagnostics.performancecounter\\9.0.0\\system.diagnostics.performancecounter.9.0.0.nupkg.sha512",
+    "C:\\Users\\thoms\\.nuget\\packages\\system.management\\9.0.0\\system.management.9.0.0.nupkg.sha512",
+    "C:\\Users\\thoms\\.nuget\\packages\\system.security.cryptography.protecteddata\\9.0.0\\system.security.cryptography.protecteddata.9.0.0.nupkg.sha512"
   ],
   "logs": []
 }
