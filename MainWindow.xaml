@@ -21,25 +21,25 @@
             <TextBlock x:Name="DownloadText"
                        FontSize="24"
                        Margin="10"/>
-
+            
             <TextBlock x:Name="UploadText"
                        FontSize="24"
                        Margin="10"/>
-            <TextBlock x:Name="DiskReadText"
-                       FontSize="20"
-                       Margin="10"/>
+            <!-- <TextBlock x:Name="DiskReadText" -->
+            <!--            FontSize="20" -->
+            <!--            Margin="10"/> -->
+            <!-- -->
+            <!-- <TextBlock x:Name="DiskWriteText" -->
+            <!--            FontSize="20" -->
+            <!--            Margin="10"/> -->
+            <!-- -->
+            <!-- <TextBlock x:Name="DiskActivityText" -->
+                       <!-- FontSize="20" -->
+                       <!-- Margin="10"/> -->
 
-            <TextBlock x:Name="DiskWriteText"
-                       FontSize="20"
-                       Margin="10"/>
-
-            <TextBlock x:Name="DiskActivityText"
-                       FontSize="20"
-                       Margin="10"/>
-
-            <TextBlock x:Name="DiskResponseText"
-                       FontSize="20"
-                       Margin="10"/>
+            <!-- <TextBlock x:Name="DiskResponseText" -->
+            <!--            FontSize="20" -->
+            <!--            Margin="10"/> -->
             
         </StackPanel>
     </Grid>
