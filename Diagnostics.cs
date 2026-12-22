@@ -143,32 +143,6 @@ public class Diagnostics
 
         return (download, upload);
     }
-
-//fetching disk stats
-//     public (double read, double write, double activity, double response)
-//         GetDiskStats()
-//     {
-//         using var searcher = new ManagementObjectSearcher(
-//             @"SELECT DiskReadBytesPersec,
-//                  DiskWriteBytesPersec,
-//                  PercentDiskTime,
-//                  AvgDisksecPerTransfer
-//           FROM Win32_PerfFormattedData_PerfDisk_PhysicalDisk
-//           WHERE Name = '_Total'");
-//
-// //calculating disk stats        
-//         foreach (var item in searcher.Get())
-//         {
-//             double read = Convert.ToDouble(item["DiskReadBytesPersec"]) / 1024.0;
-//             double write = Convert.ToDouble(item["DiskWriteBytesPersec"]) / 1024.0;
-//             double activity = Convert.ToDouble(item["PercentDiskTime"]);
-//             double response = Convert.ToDouble(item["AvgDisksecPerTransfer"]) * 1000;
-//
-//             return (read, write, activity, response);
-//         }
-//
-//         return (0, 0, 0, 0);
-    // }
     
     //fetching gpu data
     private readonly Dictionary<string, PerformanceCounter> _gpuCounters = new();
