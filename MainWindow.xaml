@@ -9,7 +9,7 @@
     <Grid>
         <StackPanel HorizontalAlignment="Center"
                     VerticalAlignment="Center">
-
+<!-- all the text fields -->
             <TextBlock x:Name="CpuText"
                        FontSize="24"
                        Margin="10"/>
@@ -41,6 +41,9 @@
             <!--            FontSize="20" -->
             <!--            Margin="10"/> -->
             
+            <TextBlock x:Name="GpuText"
+                       FontSize="20"
+                       Margin="10"/>
         </StackPanel>
     </Grid>
 </Window>
