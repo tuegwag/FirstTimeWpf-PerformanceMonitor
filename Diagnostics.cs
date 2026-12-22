@@ -3,6 +3,10 @@ using System;
 using System.Management;
 using System.Runtime.InteropServices;
 using System.Net.NetworkInformation;
+using System.Diagnostics;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.RegularExpressions;
 
 namespace MyFirstWpfApp;
 
@@ -165,5 +169,72 @@ public class Diagnostics
 //
 //         return (0, 0, 0, 0);
     // }
+    
+    //fetching gpu data
+    private readonly Dictionary<string, PerformanceCounter> _gpuCounters = new();
+
+    public float GetGpuUsage()
+    {
+        try
+        {
+            var category = new PerformanceCounterCategory("GPU Engine");
+            var instances = category.GetInstanceNames();
+
+            // removes the counters for instances that dont exist anymore
+            foreach (var oldInstance in _gpuCounters.Keys
+                         .Except(instances).ToList())
+            {
+                _gpuCounters[oldInstance].Dispose();
+                _gpuCounters.Remove(oldInstance);
+            }
+
+            // create new counters.
+            foreach (var instance in instances)
+            {
+                if (!_gpuCounters.ContainsKey(instance))
+                {
+                    _gpuCounters[instance] = new PerformanceCounter(
+                        "GPU Engine",
+                        "Utilization Percentage",
+                        instance,
+                        true
+                    );
+                }
+            }
+
+            var engineUsage = new Dictionary<string, float>();
+
+            foreach (var pair in _gpuCounters)
+            {
+                float usage = pair.Value.NextValue();
+
+                // Remove the process ID to group readings
+                // belonging to the same physical GPU engine.
+                //stole this part from the internet
+                string engine = Regex.Replace(
+                    pair.Key,
+                    @"^pid_\d+_",
+                    ""
+                );
+
+                engine = Regex.Replace(engine, @"#\d+$", "");
+
+                if (!engineUsage.ContainsKey(engine))
+                    engineUsage[engine] = 0;
+
+                engineUsage[engine] += usage;
+            }
+
+            return Math.Clamp(
+                engineUsage.Values.DefaultIfEmpty(0).Max(),
+                0,
+                100
+            );
+        }
+        catch (InvalidOperationException)
+        {
+            return 0;
+        }
+    }
 }
 

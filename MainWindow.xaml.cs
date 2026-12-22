@@ -17,7 +17,7 @@ public partial class MainWindow : Window
         timer.Tick += Timer_Tick;
         timer.Start();
     }
-
+//gets the performance data ready so it can be displayed on the page
     private void Timer_Tick(object? sender, EventArgs e)
     {
         float cpu = diagnostics.GetCpuUsage();
@@ -36,5 +36,9 @@ public partial class MainWindow : Window
         // DiskWriteText.Text = $"Disk Write: {disk.write:F1} KB/s";
         // DiskActivityText.Text = $"Disk Activity: {disk.activity:F2} %";
         // DiskResponseText.Text = $"Response Time: {disk.response:F2} ms";
+        
+        float gpu = diagnostics.GetGpuUsage();
+
+        GpuText.Text = $"GPU Usage: {gpu:F1}%";
     }
 }
