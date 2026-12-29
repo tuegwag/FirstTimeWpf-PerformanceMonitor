@@ -3,6 +3,10 @@ using System;
 using System.Management;
 using System.Runtime.InteropServices;
 using System.Net.NetworkInformation;
+using System.Diagnostics;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.RegularExpressions;
 
 namespace MyFirstWpfApp;
 
@@ -139,31 +143,72 @@ public class Diagnostics
 
         return (download, upload);
     }
+    
+    //fetching gpu data
+    private readonly Dictionary<string, PerformanceCounter> _gpuCounters = new();
 
-//fetching disk stats
-    public (double read, double write, double activity, double response)
-        GetDiskStats()
+    public float GetGpuUsage()
     {
-        using var searcher = new ManagementObjectSearcher(
-            @"SELECT DiskReadBytesPersec,
-                 DiskWriteBytesPersec,
-                 PercentDiskTime,
-                 AvgDisksecPerTransfer
-          FROM Win32_PerfFormattedData_PerfDisk_PhysicalDisk
-          WHERE Name = '_Total'");
-
-//calculating disk stats        
-        foreach (var item in searcher.Get())
+        try
         {
-            double read = Convert.ToDouble(item["DiskReadBytesPersec"]) / 1024.0;
-            double write = Convert.ToDouble(item["DiskWriteBytesPersec"]) / 1024.0;
-            double activity = Convert.ToDouble(item["PercentDiskTime"]);
-            double response = Convert.ToDouble(item["AvgDisksecPerTransfer"]) * 1000;
+            var category = new PerformanceCounterCategory("GPU Engine");
+            var instances = category.GetInstanceNames();
 
-            return (read, write, activity, response);
+            // removes the counters for instances that dont exist anymore
+            foreach (var oldInstance in _gpuCounters.Keys
+                         .Except(instances).ToList())
+            {
+                _gpuCounters[oldInstance].Dispose();
+                _gpuCounters.Remove(oldInstance);
+            }
+
+            // create new counters.
+            foreach (var instance in instances)
+            {
+                if (!_gpuCounters.ContainsKey(instance))
+                {
+                    _gpuCounters[instance] = new PerformanceCounter(
+                        "GPU Engine",
+                        "Utilization Percentage",
+                        instance,
+                        true
+                    );
+                }
+            }
+
+            var engineUsage = new Dictionary<string, float>();
+
+            foreach (var pair in _gpuCounters)
+            {
+                float usage = pair.Value.NextValue();
+
+                // Remove the process ID to group readings
+                // belonging to the same physical GPU engine.
+                //stole this part from the internet
+                string engine = Regex.Replace(
+                    pair.Key,
+                    @"^pid_\d+_",
+                    ""
+                );
+
+                engine = Regex.Replace(engine, @"#\d+$", "");
+
+                if (!engineUsage.ContainsKey(engine))
+                    engineUsage[engine] = 0;
+
+                engineUsage[engine] += usage;
+            }
+
+            return Math.Clamp(
+                engineUsage.Values.DefaultIfEmpty(0).Max(),
+                0,
+                100
+            );
         }
-
-        return (0, 0, 0, 0);
+        catch (InvalidOperationException)
+        {
+            return 0;
+        }
     }
 }
 
