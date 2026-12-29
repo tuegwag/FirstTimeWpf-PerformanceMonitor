@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MyFirstWpfApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f1628ad6d0496cf61f60cbddafd02829c6bbd102")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+69caa23a032cd6d905babdb3c41c54d4d72546eb")]
 [assembly: System.Reflection.AssemblyProductAttribute("MyFirstWpfApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MyFirstWpfApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
